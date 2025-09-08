@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precios - Extensiones de Pestañas | Jess Lashes</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            animation: fadeIn 1.2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1, h2, h3 {
+            color: #D4AF37;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 1s forwards;
+        }
+
+        h1 { animation-delay: 0.3s; }
+        h2 { animation-delay: 0.5s; }
+        h3 { animation-delay: 0.7s; }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        p {
+            opacity: 0;
+            animation: fadeInText 1.5s forwards;
+            animation-delay: 0.9s;
+        }
+
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+        
+        /* Sección de precios */
+        .precios-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #D4AF37;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            animation: zoomIn 1s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .precios-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .precios-tabla th {
+            background-color: #D4AF37;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .precios-tabla td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .precios-tabla tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .precios-tabla tr {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        
+        .destacado {
+            font-weight: bold;
+            color: #D4AF37;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #D4AF37;
+            margin: 40px 0;
+        }
+        
+        /* Animación del menú */
+        nav ul li {
+            opacity: 0;
+            transform: translateY(-15px);
+            animation: menuSlide 0.6s forwards;
+        }
+
+        nav ul li:nth-child(1) { animation-delay: 0.2s; }
+        nav ul li:nth-child(2) { animation-delay: 0.4s; }
+        nav ul li:nth-child(3) { animation-delay: 0.6s; }
+        nav ul li:nth-child(4) { animation-delay: 0.8s; }
+        nav ul li:nth-child(5) { animation-delay: 1s; }
+        nav ul li:nth-child(6) { animation-delay: 1.2s; }
+
+        @keyframes menuSlide {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .precios-tabla {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navdelinicio">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li class="submenu">
+                <a href="precios.html">Servicios</a>
+                <div class="submenu-contenido">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="tab1">Pestañas</button>
+                    </div>
+                    <div class="tab-content active" id="tab1">
+                        <ul>
+                            <li><a href="extensiones.html">Extensiones de Pestañas</a></li>
+                            <li><a href="lifting.html">Lifting de Pestañas</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="precios.html">Precios</a></li>
+            <li><a href="ubicacion.html">Ubicación</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="precios-section">
+            <h1 style="text-align: center;">Nuestras Pestañas</h1>
+            <p style="text-align: center; color: goldenrod;">Conoce los precios de nuestras pestañas</p>
+            
+            <h3>Puesta de Extensiones</h3>
+            <p><em>La sesión dura entre 60 y 90 min</em></p>
+            
+            <h3>Clásicas (pelo a pelo)</h3>
+            <table class="precios-tabla">
+                <tr><td>Clásicas</td><td>63Q</td></tr>
+                <tr><td class="destacado">2D</td><td>73Q</td></tr>
+                <tr><td class="destacado">Fantasía</td><td>73Q</td></tr>
+                <tr><td class="destacado">Volumen Ruso <br> 30/40/5D</td><td>83Q</td></tr>
+                <tr><td class="destacado">Mega volumen ruso <br> 60/80/9D </td><td>90Q</td></tr>
+            </table>
+            
+            <hr>
+            
+            <h2>Relleno de Extensiones</h2>
+            <p><em>La sesión dura entre 60 y 90 min</em></p>
+            
+            <h3>Clásicas (pelo a pelo)</h3>
+            <table class="precios-tabla">
+                <tr><td>Clásicas</td><td>53Q</td></tr>
+                <tr><td class="destacado">2D</td><td>58Q</td></tr>
+                <tr><td class="destacado">Fantasía</td><td>58Q</td></tr>
+                <tr><td class="destacado">Volumen Ruso <br> 30/40/5D</td><td>63Q</td></tr>
+                <tr><td class="destacado">Mega volumen ruso <br> 60/80/9D</td><td>65Q</td></tr>
+            </table>
+        </section>
+    </div>
+
+    <script>
+        // Animación en cascada de filas de la tabla
+        document.addEventListener("DOMContentLoaded", () => {
+            const filas = document.querySelectorAll(".precios-tabla tr");
+            filas.forEach((fila, index) => {
+                setTimeout(() => {
+                    fila.style.opacity = "1";
+                    fila.style.transform = "translateX(0)";
+                    fila.style.transition = "all 0.6s ease";
+                }, index * 200); // delay progresivo
+            });
+        });
+    </script>
+     <footer>
+    <p>2025 lashes Rodolfo c5.</p>
+  </footer>
+</body>
+</html>

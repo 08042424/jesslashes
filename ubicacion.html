@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubicación - Jess Lashes</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+      <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #FAEBF2;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1, h2, h3 {
+            color: #D4AF37;
+        }
+        
+        /* Header animado */
+        .header-ubicacion {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #FAEBF2 0%, #FFFFFF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-ubicacion h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .header-ubicacion h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #D4AF37;
+        }
+        
+        .header-ubicacion p {
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        #mapa {
+            height: 500px;
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid #D4AF37;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 40px 0;
+            animation: zoomIn 1s ease-out;
+            overflow: hidden;
+        }
+        
+        .info-contacto {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .info-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #D4AF37;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .info-box h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box i {
+            font-size: 1.5rem;
+            color: #D4AF37;
+        }
+        
+        /* Horario */
+        .horario {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 50px 0;
+            text-align: center;
+            border: 1px solid #D4AF37;
+            animation: fadeIn 1.2s ease-out;
+        }
+        
+        .horario h2 {
+            margin-bottom: 30px;
+        }
+        
+        .dias-horario {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .dia {
+            padding: 15px;
+            background-color: #FAEBF2;
+            border-radius: 8px;
+        }
+        
+        .dia.destacado {
+            background-color: #D4AF37;
+            color: white;
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes zoomIn {
+            from { 
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            #mapa {
+                height: 350px;
+            }
+            
+            .header-ubicacion h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navdelinicio">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+
+        <li class="submenu">
+    <a href="ubicacion.html">Servicios</a>
+    <div class="submenu-contenido">
+        <div class="tabs">
+            <button class="tab active" data-tab="tab1">Pestañas</button>
+        </div>
+        <div class="tab-content active" id="tab1">
+            <ul>
+                <li><a href="extensiones.html">Extensiones de Pestañas</a></li>
+                <li><a href="lifting.html">Lifting de Pestañas</a></li>
+            </ul>
+        </div>
+    </div>
+</li>
+
+
+
+            <li><a href="galeria.html">Galería</a></li>
+            <li><a href="precios.html">Precios</a></li>
+            <li><a href="ubicacion.html">Ubicación</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+        <!-- Header animado -->
+        <header class="header-ubicacion">
+            <h1>Visítanos en Nuestro Salón</h1>
+            <p>Encuentra nuestro estudio de belleza en el corazón de la ciudad. Estamos ubicados en una zona accesible con amplio estacionamiento disponible.</p>
+        </header>
+        
+        <!-- Mapa interactivo -->
+        <div id="mapa"></div>
+        
+        <!-- Info de contacto -->
+        <div class="info-contacto">
+            <div class="info-box" style="animation-delay: 0.2s;">
+                <h3><i class="fas fa-map-marker-alt"></i> Dirección</h3>
+                <p>Zona 14, 123<br>Local 4<br> Ciudad de Guatemala</p>
+            </div>
+            
+            <div class="info-box" style="animation-delay: 0.4s;">
+                <h3><i class="fas fa-phone-alt"></i> Contacto</h3>
+                <p>+502 5114 1778<br>numero de contacto</p>
+            </div>
+            
+            <div class="info-box" style="animation-delay: 0.6s;">
+                <h3><i class="fas fa-car"></i> Cómo llegar</h3>
+                <p>Buscanos en google maps y sigue las indicaciones<br>Parking público disponible</p>
+            </div>
+        </div>
+        
+        <!-- Horario -->
+        <section class="horario">
+            <h2>Horario de Atención</h2>
+            <div class="dias-horario">
+                <div class="dia">
+                    <h4>Lunes</h4>
+                    <p>10:00 - 20:00</p>
+                </div>
+                <div class="dia">
+                    <h4>Martes</h4>
+                    <p>10:00 - 20:00</p>
+                </div>
+                <div class="dia">
+                    <h4>Miércoles</h4>
+                    <p>10:00 - 20:00</p>
+                </div>
+                <div class="dia">
+                    <h4>Jueves</h4>
+                    <p>10:00 - 20:00</p>
+                </div>
+                <div class="dia destacado">
+                    <h4>Viernes</h4>
+                    <p>10:00 - 22:00</p>
+                </div>
+                <div class="dia destacado">
+                    <h4>Sábado</h4>
+                    <p>10:00 - 22:00</p>
+                </div>
+                <div class="dia">
+                    <h4>Domingo</h4>
+                    <p>Cerrado</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts para el mapa -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        // Inicializar mapa
+         document.addEventListener('DOMContentLoaded', function() {
+    const coords = [14.5795823, -90.5184938]; // Zona 14, Guatemala City
+    const zoomLevel = 15;
+
+    const mapa = L.map('mapa').setView(coords, zoomLevel);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(mapa);
+
+    const icono = L.icon({
+      iconUrl: 'https://cdn-icons-png.flaticon.com/512/2776/2776067.png',
+      iconSize: [40, 40],
+      iconAnchor: [20, 40],
+      popupAnchor: [0, -40]
+    });
+
+    L.marker(coords, { icon: icono })
+      .addTo(mapa)
+      .bindPopup('<b>Jess Lashes</b><br>Zona 14, Ciudad de Guatemala')
+      .openPopup();
+
+    setTimeout(() => { mapa.invalidateSize(); }, 300);
+  });
+    </script>
+     <footer>
+    <p>2025 lashes Rodolfo c5.</p>
+  </footer>
+</body>
+</html>

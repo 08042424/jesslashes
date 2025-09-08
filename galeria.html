@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Pestañas</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Animación general */
+    body {
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Menú */
+    nav ul li {
+      opacity: 0;
+      animation: aparecerArriba 0.8s forwards;
+    }
+
+    nav ul li:nth-child(1) { animation-delay: 0.2s; }
+    nav ul li:nth-child(2) { animation-delay: 0.4s; }
+    nav ul li:nth-child(3) { animation-delay: 0.6s; }
+    nav ul li:nth-child(4) { animation-delay: 0.8s; }
+    nav ul li:nth-child(5) { animation-delay: 1s; }
+    nav ul li:nth-child(6) { animation-delay: 1.2s; }
+
+    @keyframes aparecerArriba {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Texto animado en filtros */
+    .filtros {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 22px;
+      font-weight: bold;
+      color: #b364d3;
+    }
+
+    .typing {
+      border-right: 3px solid #b364d3;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+      animation: typing 4s steps(40, end), blink 0.8s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Galería */
+    .galeria img {
+      width: 200px;
+      margin: 10px;
+      border-radius: 12px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      animation: aparecer 1.2s forwards;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.1) rotate(1deg);
+      box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Delay en imágenes */
+    .galeria img:nth-child(1) { animation-delay: 0.3s; }
+    .galeria img:nth-child(2) { animation-delay: 0.5s; }
+    .galeria img:nth-child(3) { animation-delay: 0.7s; }
+    .galeria img:nth-child(4) { animation-delay: 0.9s; }
+    .galeria img:nth-child(5) { animation-delay: 1.1s; }
+    .galeria img:nth-child(6) { animation-delay: 1.3s; }
+    .galeria img:nth-child(7) { animation-delay: 1.5s; }
+    .galeria img:nth-child(8) { animation-delay: 1.7s; }
+    .galeria img:nth-child(9) { animation-delay: 1.9s; }
+    .galeria img:nth-child(10) { animation-delay: 2.1s; }
+    .galeria img:nth-child(11) { animation-delay: 2.3s; }
+    .galeria img:nth-child(12) { animation-delay: 2.5s; }
+    .galeria img:nth-child(13) { animation-delay: 2.7s; }
+    .galeria img:nth-child(14) { animation-delay: 2.9s; }
+    .galeria img:nth-child(15) { animation-delay: 3.1s; }
+    .galeria img:nth-child(16) { animation-delay: 3.3s; }
+    .galeria img:nth-child(17) { animation-delay: 3.5s; }
+    .galeria img:nth-child(18) { animation-delay: 3.7s; }
+    .galeria img:nth-child(19) { animation-delay: 3.9s; }
+    .galeria img:nth-child(20) { animation-delay: 4.1s; }
+    .galeria img:nth-child(21) { animation-delay: 4.3s; }
+    .galeria img:nth-child(22) { animation-delay: 4.5s; }
+    .galeria img:nth-child(23) { animation-delay: 4.6s; }
+    .galeria img:nth-child(24) { animation-delay: 4.9s; }
+    .galeria img:nth-child(25) { animation-delay: 5.1s; }
+    .galeria img:nth-child(26) { animation-delay: 5.3s; }
+    .galeria img:nth-child(27) { animation-delay: 5.5s; }
+    .galeria img:nth-child(28) { animation-delay: 5.5s; }
+    .galeria img:nth-child(29) { animation-delay: 5.5s; }
+    .galeria img:nth-child(30) { animation-delay: 5.5s; }
+
+
+
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      opacity: 0;
+      animation: aparecerAbajo 1.5s forwards;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes aparecerAbajo {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navdelinicio">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li class="submenu">
+          <a href="galeria.html">Servicios</a>
+          <div class="submenu-contenido">
+            <div class="tabs">
+              <button class="tab active" data-tab="tab1">Pestañas</button>
+            </div>
+            <div class="tab-content active" id="tab1">
+              <ul>
+                <li><a href="extensiones.html">Extensiones de Pestañas</a></li>
+                <li><a href="lifting.html">Lifting de Pestañas</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="precios.html">Precios</a></li>
+        <li><a href="ubicacion.html">Ubicación</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="filtros">
+    <span class="typing">✨ Descubre nuestra galería de pestañas ✨</span>
+  </section>
+
+  <section class="galeria-section">
+    <div class="galeria">
+      <img src="pestaña3.jpg" alt="Galería 1">
+      <img src="pestaña1.jpg" alt="Galería 2">
+      <img src="pestaña2.jpg" alt="Galería 3">
+      <img src="pestaña4.jpg" alt="Galería 4">
+      <img src="pestaña5.jpg" alt="Galería 5">
+      <img src="pestaña6.jpg" alt="Galería 6">
+      <img src="clasica.jpg" alt="Galería 8">
+      <img src="clasicas1.jpg" alt="Galería 9">
+      <img src="lift.jpg" alt="Galería 10">
+      <img src="fantasia.jpg" alt="Galería 11">
+      <img src="fantasia1.jpg" alt="Galería 12">
+      <img src="2d.jpg" alt="Galería 13">
+      <img src="2d1.jpg" alt="Galería 14">
+      <img src="ruso.jpg" alt="Galería 15">
+      <img src="ruso1.jpg" alt="Galería 16">
+      <img src="lift1.jpg" alt="Galería 17">
+      <img src="ruso2.jpg" alt="Galería 18">
+      <img src="ruso3.jpg" alt="Galería 19">
+      <img src="extension.jpg" alt="Galería 20">
+      <img src="extension1.jpg" alt="Galería 21">
+      <img src="2d2.jpg" alt="Galería 22">
+      <img src="extension2.jpg" alt="Galería 24">
+      <img src="extension3.jpg" alt="Galería 25">
+      <img src="extension4.jpg" alt="Galería 26">
+     
+
+
+
+    </div>
+  </section>
+
+  
+  <script>
+    const texto = document.querySelector('.typing');
+    setInterval(() => {
+      texto.style.animation = 'none';
+      texto.offsetHeight; // Forzar reflow
+      texto.style.animation = 'typing 4s steps(40, end), blink 0.8s infinite';
+    }, 6000);
+  </script>
+   <footer>
+    <p>2025 lashes Rodolfo c5.</p>
+  </footer>
+</body>
+</html>
